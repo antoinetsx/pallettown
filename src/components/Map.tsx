@@ -22,6 +22,7 @@ interface ModelConfig {
   options?: RenderOptions;
 }
 
+// deterministic pseudo-random in [0,1] based on world position so variations are stable across renders
 const seededRandom = (x: number, z: number, salt: number = 0): number => {
   const seed = Math.sin(x * 12.9898 + z * 78.233 + salt * 37.719) * 43758.5453;
   return seed - Math.floor(seed);
@@ -66,7 +67,7 @@ function AnimatedModel({
     };
   }, [modelClone, animations, animationIndex]);
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     if (mixerRef.current) {
       mixerRef.current.update(delta);
     }
@@ -216,6 +217,7 @@ export function Map() {
         const options = config.options || {};
 
         return markers.map((marker, markerIndex) => {
+          // per-instance rotation/scale variation using seeded random
           const rotation = options.randomRotation
             ? new THREE.Euler(
                 marker.rotation.x,

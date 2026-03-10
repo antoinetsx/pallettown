@@ -79,6 +79,7 @@ export function Messages({ isPopupOpen }: MessagesProps) {
         );
         const scale = 0.3 + distanceRatio * 0.7;
 
+        // cubic ease-in fade based on distance
         const opacityThreshold = 0.6;
         const opacityFalloff =
           distanceRatio > opacityThreshold

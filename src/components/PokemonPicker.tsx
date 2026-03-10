@@ -49,6 +49,7 @@ export function PokemonPicker({ isPopupOpen, onPopupChange }: PokemonPickerProps
         return;
       }
       
+      // only keep the three starter pokémon markers (1, 4, 7)
       if (!nameLower.match(/pokemon[147]marker/)) {
         return;
       }

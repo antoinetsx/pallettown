@@ -104,6 +104,7 @@ export function SignInteraction({ onPopupChange, isPopupOpen }: SignInteractionP
     onPopupChange(true, marker.text, marker.type);
   }, [onPopupChange]);
 
+  // raycast forward from camera to find a sign within reach
   const tryInteract = useCallback(() => {
     if (interactionMeshes.current.length === 0) {
       return;
@@ -168,6 +169,7 @@ export function SignInteraction({ onPopupChange, isPopupOpen }: SignInteractionP
   return (
     <>
       {markers.map((marker, index) => {
+        // scale and fade button based on distance
         const distance = markerDistances[marker.id] ?? 999;
         const isInRange = distance < maxDistance;
         const distanceRatio = Math.max(0, Math.min(1, (maxDistance - distance) / (maxDistance - minDistance)));

@@ -80,6 +80,7 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
       if (disabled) return;
       if (e.touches.length === 1) {
         const touch = e.touches[0];
+        // skip touches from the joystick/jump button areas
         const controlsArea = 200; 
         const isInJoystickArea = touch.clientX > window.innerWidth - controlsArea && 
                                   touch.clientY > window.innerHeight - controlsArea;
@@ -191,6 +192,7 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
     // Check collision with objects
     const collision = checkCollisionWithNormal(newPosition, scene);
     if (collision) {
+      // project velocity onto the surface so the player slides along it
       const slideVelocity = velocity.current.clone();
       const dotProduct = slideVelocity.dot(collision.normal);
       slideVelocity.addScaledVector(collision.normal, -dotProduct);
@@ -269,7 +271,7 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
     }
   });
 
-  // Check collision with normal vector
+  // cast rays in 4 horizontal directions and return the hit surface normal
   function checkCollisionWithNormal(
     position: THREE.Vector3,
     scene: THREE.Scene,

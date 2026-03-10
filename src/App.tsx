@@ -28,6 +28,7 @@ function App() {
   const previousPopupState = useRef(false);
   const pointerLockTimeoutRef = useRef<number | null>(null);
 
+  // small delay so the canvas is ready before requesting pointer lock
   const handleLoadingComplete = () => {
     const canvas = canvasRef.current?.querySelector("canvas");
     if (canvas) {
@@ -94,6 +95,7 @@ function App() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [popupData.isOpen, pokemonPopupData.isOpen]);
 
+  // manage pointer lock: release when a popup opens, re-acquire when all popups close
   useEffect(() => {
     const anyPopupOpen =
       popupData.isOpen || pokemonPopupData.isOpen || endScreenData.isOpen;
@@ -112,6 +114,7 @@ function App() {
         }, 100);
       }
     }
+    // track previous popup state to detect the close transition
     previousPopupState.current = anyPopupOpen;
   }, [popupData.isOpen, pokemonPopupData.isOpen, endScreenData.isOpen]);
 

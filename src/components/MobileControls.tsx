@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Joystick } from "react-joystick-component";
-import { IJoystickUpdateEvent } from "react-joystick-component/build/lib/Joystick";
+import type { IJoystickUpdateEvent } from "react-joystick-component/build/lib/Joystick";
 
 type MobileControlsProps = {
   onDirectionChange: (x: number, y: number) => void;
@@ -11,6 +11,7 @@ export function MobileControls({ onDirectionChange, disabled = false }: MobileCo
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    // detect mobile by touch support, screen size, and user-agent
     const checkMobile = () => {
       const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
       const isSmallScreen = window.innerWidth <= 768;
@@ -31,6 +32,7 @@ export function MobileControls({ onDirectionChange, disabled = false }: MobileCo
       return;
     }
     
+    // normalize to [-1, 1]; y is inverted to match movement axis
     const x = (event.x ?? 0) / 100;
     const y = -(event.y ?? 0) / 100;
     

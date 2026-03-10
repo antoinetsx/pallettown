@@ -61,6 +61,7 @@ export function Teleporter({ disabled = false, onFadeChange }: TeleporterProps) 
     return startMarkers.map((startMarker, index) => {
       const nameLower = startMarker.name.toLowerCase();
       
+      // find the matching end marker by tp number
       const tpMatch = nameLower.match(/tp(\d+)start/);
       const tpNumber = tpMatch ? tpMatch[1] : null;
 
@@ -91,6 +92,7 @@ export function Teleporter({ disabled = false, onFadeChange }: TeleporterProps) 
 
     setIsTeleporting(true);
 
+    // fade out, teleport, fade in
     onFadeChange(1);
 
     await new Promise(resolve => setTimeout(resolve, 500));

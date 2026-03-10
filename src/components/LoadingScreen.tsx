@@ -28,6 +28,7 @@ export function LoadingScreen({ onLoadingComplete }: LoadingScreenProps) {
         };
     }, [isReady, isExiting]);
 
+    // wait for the exit animation before unmounting
     useEffect(() => {
         if (isExiting) {
             const exitTimer = setTimeout(() => {
