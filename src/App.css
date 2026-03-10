@@ -1,5 +1,3 @@
-
-
 .canvas-container {
   position: fixed;
   top: 0;
@@ -27,6 +25,35 @@
   transform: translate(-50%, -50%);
   animation: popupFadeIn 0.15s ease-out;
   background-color: white;
+  padding: 20px;
+  width: 800px;
+  max-width: 70vw;
+  height: fit-content;
+  min-height: 400px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 1.2rem;
+  border-style: solid;
+  border-width: 48px;
+  border-image-repeat: repeat;
+  border-image-slice: 33.33333333% fill;
+  image-rendering: pixelated;
+  background: none;
+}
+
+.signPopup a,
+.postSignPopup a {
+  color: red;
+}
+
+.postSignPopup {
+  border-image-source: url('/dialog/postSign.png');
+}
+
+.signPopup {
+  border-image-source: url('/dialog/sign.png');
 }
 
 @keyframes popupFadeIn {
@@ -43,6 +70,14 @@
 
 .sign-popup-close {
   align-self: flex-end;
+  font-family: 'Classic', sans-serif;
+  position: absolute;
+  right: 10px;
+  top: 0px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.2rem;
 }
 
 .endPopup {
@@ -67,15 +102,13 @@
   width: max-content;
 }
 
-
-
 .speech {
   font-size: .75rem;
   border-style: solid;
-  border-width: 16px;
-  border-image-source: url('/loading/speech.png');
+  border-width: 24px;
+  border-image-source: url('/dialog/speech.png');
   border-image-repeat: repeat;
-  border-image-slice: 33% fill;
+  border-image-slice: 33.333333333% fill;
   image-rendering: pixelated;
   padding: 10px;
   width: 400px;

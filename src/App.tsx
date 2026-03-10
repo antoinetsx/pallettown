@@ -186,13 +186,13 @@ function App() {
           role="dialog"
           aria-live="polite"
         >
-          <p>{popupData.text}</p>
+          <p dangerouslySetInnerHTML={{ __html: popupData.text ?? "" }} />
           <button
             className="sign-popup-close"
             type="button"
             onClick={closePopup}
           >
-            Fermer
+            X
           </button>
         </div>
       )}

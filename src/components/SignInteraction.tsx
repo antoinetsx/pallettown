@@ -25,7 +25,7 @@ const signTextsByNumber: Record<number, string> = {
   2: "Communal garden.",
 };
 
-const signPostText = "Made with <3 by antoine!";
+const signPostText = "Made with <3 by <a href='https://github.com/antoineswg' target='_blank' rel='noopener noreferrer'>antoine!</a></br>Models by me except for the pokemons and their animations, taken from <a href='https://gitlab.com/cable-mc/cobblemon/-/blob/main/common/src/main/resources' target='_blank' rel='noopener noreferrer'>the Cobblemon project</a>.</br>Textures by me, HEAVILY inspired by the original game.</br>Some sprites directly taken from the game, found on <a href='https://www.spriters-resource.com/game_boy_advance/pokemonfireredleafgreen/' target='_blank' rel='noopener noreferrer'>The Spriters Resource</a>.";
 
 type SignInteractionProps = {
   onPopupChange: (isOpen: boolean, text?: string, type?: "sign" | "post") => void;
