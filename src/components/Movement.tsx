@@ -9,7 +9,12 @@ type MovementProps = {
   shouldJump?: boolean;
 };
 
-export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shouldJump = false }: MovementProps) {
+export function Movement({
+  disabled = false,
+  joystickX = 0,
+  joystickY = 0,
+  shouldJump = false,
+}: MovementProps) {
   const { camera, gl, scene } = useThree();
 
   const moveSpeed = 3;
@@ -37,7 +42,12 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
   }, [joystickX, joystickY]);
 
   useEffect(() => {
-    if (shouldJump && !previousJumpState.current && isOnGround.current && !disabled) {
+    if (
+      shouldJump &&
+      !previousJumpState.current &&
+      isOnGround.current &&
+      !disabled
+    ) {
       verticalVelocity.current = jumpForce;
     }
     previousJumpState.current = shouldJump;
@@ -47,7 +57,6 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
     const handleKeyDown = (e: KeyboardEvent) => {
       if (disabled) return;
       keysPressed.current.add(e.code);
-      // Jump
       if (e.code === "Space" && isOnGround.current) {
         verticalVelocity.current = jumpForce;
       }
@@ -81,12 +90,14 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
       if (e.touches.length === 1) {
         const touch = e.touches[0];
         // skip touches from the joystick/jump button areas
-        const controlsArea = 200; 
-        const isInJoystickArea = touch.clientX > window.innerWidth - controlsArea && 
-                                  touch.clientY > window.innerHeight - controlsArea;
-        const isInJumpButtonArea = touch.clientX < controlsArea && 
-                                    touch.clientY > window.innerHeight - controlsArea;
-        
+        const controlsArea = 200;
+        const isInJoystickArea =
+          touch.clientX > window.innerWidth - controlsArea &&
+          touch.clientY > window.innerHeight - controlsArea;
+        const isInJumpButtonArea =
+          touch.clientX < controlsArea &&
+          touch.clientY > window.innerHeight - controlsArea;
+
         if (isInJoystickArea || isInJumpButtonArea) {
           return;
         }
@@ -129,8 +140,12 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("keyup", handleKeyUp);
     document.addEventListener("mousemove", handleMouseMove);
-    gl.domElement.addEventListener("touchstart", handleTouchStart, { passive: false });
-    gl.domElement.addEventListener("touchmove", handleTouchMove, { passive: false });
+    gl.domElement.addEventListener("touchstart", handleTouchStart, {
+      passive: false,
+    });
+    gl.domElement.addEventListener("touchmove", handleTouchMove, {
+      passive: false,
+    });
     gl.domElement.addEventListener("touchend", handleTouchEnd);
 
     if (!disabled) {
@@ -151,10 +166,9 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
   useFrame((_state, delta) => {
     if (disabled) return;
 
-    // Prevents fall when alt+tab
+    // prevents fall when alt+tab
     delta = Math.min(delta, 0.1);
 
-    // Movement
     direction.current.set(0, 0, 0);
 
     if (keysPressed.current.has("KeyW")) direction.current.z -= 1;
@@ -165,14 +179,16 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
     direction.current.x += joystickDirection.current.x;
     direction.current.z += joystickDirection.current.y;
 
-    if (joystickDirection.current.x !== 0 || joystickDirection.current.y !== 0) {
+    if (
+      joystickDirection.current.x !== 0 ||
+      joystickDirection.current.y !== 0
+    ) {
     }
 
     if (direction.current.length() > 0) {
       direction.current.normalize();
     }
 
-    // Apply movement
     const forward = new THREE.Vector3();
     camera.getWorldDirection(forward);
     forward.y = 0;
@@ -186,13 +202,11 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
     velocity.current.addScaledVector(right, direction.current.x);
     velocity.current.multiplyScalar(moveSpeed * delta);
 
-    // Try to move
     const newPosition = camera.position.clone().add(velocity.current);
 
-    // Check collision with objects
+    // project velocity onto the surface so the player slides along it
     const collision = checkCollisionWithNormal(newPosition, scene);
     if (collision) {
-      // project velocity onto the surface so the player slides along it
       const slideVelocity = velocity.current.clone();
       const dotProduct = slideVelocity.dot(collision.normal);
       slideVelocity.addScaledVector(collision.normal, -dotProduct);
@@ -207,11 +221,9 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
       camera.position.add(velocity.current);
     }
 
-    // Gravity
     verticalVelocity.current += gravity * delta;
     camera.position.y += verticalVelocity.current * delta;
 
-    // Ground collision
     raycaster.current.set(camera.position, new THREE.Vector3(0, -1, 0));
     raycaster.current.far = playerHeight + 0.1;
     const intersects = raycaster.current.intersectObjects(scene.children, true);
@@ -243,7 +255,6 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
       isOnGround.current = false;
     }
 
-    // Ceiling collision
     raycaster.current.set(camera.position, new THREE.Vector3(0, 1, 0));
     raycaster.current.far = 0.2;
     const ceilingIntersects = raycaster.current.intersectObjects(
@@ -251,7 +262,6 @@ export function Movement({ disabled = false, joystickX = 0, joystickY = 0, shoul
       true,
     );
 
-    // Check for collisions
     const validCeilingIntersects = ceilingIntersects.filter((intersect) => {
       let obj = intersect.object;
       while (obj) {

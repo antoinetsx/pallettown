@@ -87,7 +87,6 @@ function AnimatedModel({
 export function Map() {
   const palletTown = useGLTF("/models/palletTown.glb");
 
-  // Models configs
   const modelConfigs: Record<string, ModelConfig> = useMemo(
     () => ({
       tree: {
@@ -175,14 +174,13 @@ export function Map() {
     [],
   );
 
-  // Load models
   const modelPaths = useMemo(
     () => Object.values(modelConfigs).map((c) => c.path),
     [modelConfigs],
   );
   const loadedModels = useGLTF(modelPaths) as any[];
 
-  // Marker extraction
+  // extract all markers from the pallettown model by name
   const getMarkersFromScene = (markerName: string): MarkerData[] => {
     const markers: MarkerData[] = [];
     palletTown.scene.traverse((child) => {
@@ -207,10 +205,8 @@ export function Map() {
 
   return (
     <>
-      {/* Map */}
       <primitive object={palletTown.scene} userData={{ hasCollision: true }} />
 
-      {/* Objects */}
       {Object.entries(modelConfigs).map(([key, config], configIndex) => {
         const gltf = loadedModels[configIndex];
         const markers = getMarkersFromScene(config.marker);

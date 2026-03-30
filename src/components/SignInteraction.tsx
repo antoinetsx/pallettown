@@ -25,21 +25,31 @@ const signTextsByNumber: Record<number, string> = {
   2: "This is the comunal garden.</br></br>Legend says that a weird, big, flying, green ekans once lived here.",
 };
 
-const signPostText = "Made with <3 by <a href='https://a.ntoine.fr' target='_blank' rel='noopener noreferrer'>antoine!</a></br>Models by me except for the pokemons and their animations, taken from <a href='https://gitlab.com/cable-mc/cobblemon/-/blob/main/common/src/main/resources' target='_blank' rel='noopener noreferrer'>the Cobblemon project</a>.</br>Textures by me, HEAVILY inspired by the original game.</br>Some sprites directly taken from the game, found on <a href='https://www.spriters-resource.com/game_boy_advance/pokemonfireredleafgreen/' target='_blank' rel='noopener noreferrer'>The Spriters Resource</a>.</br></br>Source code available on <a href='https://github.com/antoineswg/pallettown' target='_blank' rel='noopener noreferrer'>GitHub</a>.";
+const signPostText =
+  "Made with <3 by <a href='https://a.ntoine.fr' target='_blank' rel='noopener noreferrer'>antoine!</a></br>Models by me except for the pokemons and their animations, taken from <a href='https://gitlab.com/cable-mc/cobblemon/-/blob/main/common/src/main/resources' target='_blank' rel='noopener noreferrer'>the Cobblemon project</a>.</br>Textures by me, HEAVILY inspired by the original game.</br>Some sprites directly taken from the game, found on <a href='https://www.spriters-resource.com/game_boy_advance/pokemonfireredleafgreen/' target='_blank' rel='noopener noreferrer'>The Spriters Resource</a>.</br></br>Source code available on <a href='https://github.com/antoineswg/pallettown' target='_blank' rel='noopener noreferrer'>GitHub</a>.";
 
 type SignInteractionProps = {
-  onPopupChange: (isOpen: boolean, text?: string, type?: "sign" | "post") => void;
+  onPopupChange: (
+    isOpen: boolean,
+    text?: string,
+    type?: "sign" | "post",
+  ) => void;
   isPopupOpen: boolean;
 };
 
-export function SignInteraction({ onPopupChange, isPopupOpen }: SignInteractionProps) {
+export function SignInteraction({
+  onPopupChange,
+  isPopupOpen,
+}: SignInteractionProps) {
   const { camera } = useThree();
   const palletTown = useGLTF("/models/palletTown.glb");
   const raycaster = useRef(new THREE.Raycaster());
   const interactionMeshes = useRef<THREE.Mesh[]>([]);
 
   const [activeMarkerId, setActiveMarkerId] = useState<string | null>(null);
-  const [markerDistances, setMarkerDistances] = useState<Record<string, number>>({});
+  const [markerDistances, setMarkerDistances] = useState<
+    Record<string, number>
+  >({});
 
   const getMarkersFromScene = useCallback((scene: THREE.Group): RawMarker[] => {
     const markers: RawMarker[] = [];
@@ -78,7 +88,9 @@ export function SignInteraction({ onPopupChange, isPopupOpen }: SignInteractionP
       const isPost = nameLower.includes("signpost");
       const signMatch = nameLower.match(/sign(\d+)/);
       const signNumber = signMatch ? Number(signMatch[1]) : null;
-      const id = marker.name ? `${marker.name}-${index}` : `buttonMarker-${index}`;
+      const id = marker.name
+        ? `${marker.name}-${index}`
+        : `buttonMarker-${index}`;
 
       let text = signPostText;
       if (!isPost) {
@@ -99,10 +111,13 @@ export function SignInteraction({ onPopupChange, isPopupOpen }: SignInteractionP
     });
   }, [getMarkersFromScene, palletTown.scene]);
 
-  const openPopup = useCallback((marker: MarkerData) => {
-    setActiveMarkerId(marker.id);
-    onPopupChange(true, marker.text, marker.type);
-  }, [onPopupChange]);
+  const openPopup = useCallback(
+    (marker: MarkerData) => {
+      setActiveMarkerId(marker.id);
+      onPopupChange(true, marker.text, marker.type);
+    },
+    [onPopupChange],
+  );
 
   // raycast forward from camera to find a sign within reach
   const tryInteract = useCallback(() => {
@@ -172,7 +187,10 @@ export function SignInteraction({ onPopupChange, isPopupOpen }: SignInteractionP
         // scale and fade button based on distance
         const distance = markerDistances[marker.id] ?? 999;
         const isInRange = distance < maxDistance;
-        const distanceRatio = Math.max(0, Math.min(1, (maxDistance - distance) / (maxDistance - minDistance)));
+        const distanceRatio = Math.max(
+          0,
+          Math.min(1, (maxDistance - distance) / (maxDistance - minDistance)),
+        );
         const scale = 0.3 + distanceRatio * 0.7;
 
         return (
@@ -210,7 +228,6 @@ export function SignInteraction({ onPopupChange, isPopupOpen }: SignInteractionP
           </group>
         );
       })}
-
     </>
   );
 }

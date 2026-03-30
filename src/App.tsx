@@ -60,10 +60,7 @@ function App() {
   };
 
   const handlePokemonPick = (pokemonName: string) => {
-    // Close pokemon picker popup
     setPokemonPopupData({ isOpen: false });
-
-    // Disable movement
     setIsPokemonPicked(true);
     setEndScreenData({ isOpen: true, pokemonName });
   };
